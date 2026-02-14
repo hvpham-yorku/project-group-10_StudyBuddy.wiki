@@ -28,7 +28,7 @@ ITR 1 establishes the foundational structure of the application to support futur
 
 [Home]() - Introduction to Study Buddy
 
-[Architecture]() - System design and data flow
+[Architecture](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Architecture) - System design and data flow
 
 [Setup & Installation](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Set%E2%80%90up-&-Installation) - Complete deployment guide
 
