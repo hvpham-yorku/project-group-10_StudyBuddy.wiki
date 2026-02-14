@@ -13,7 +13,7 @@ This page explains how to run StudyBuddy locally (recommended) and using Docker.
 
 ---
 
-## Option A: Run Locally (Recommended)
+## Option A: Run Locally 
 
 ### 1. Clone the Repository
 
