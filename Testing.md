@@ -13,11 +13,7 @@ StudyBuddy includes comprehensive unit testing focused on validating backend log
 
 ✅ Session Log Handling
 
-
-***
 ✅ Edge Case Handling
-
-***
 
 The tests ensure constructors, getters, setters, database interactions, and failure scenarios behave as expected.
 
