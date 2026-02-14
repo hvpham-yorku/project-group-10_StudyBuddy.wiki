@@ -9,58 +9,58 @@ StudyBuddy follows a **three-tier client-server architecture** with a React fron
 │                        CLIENT (Browser)                     │
 │                                                             │
 │   React 19 + Vite + React Router                            │
-│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐      │
+│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐       │
 │   │  SignIn   │ │  SignUp  │ │  Events  │ │ Profile  │      │
 │   │  Page     │ │  Page    │ │  Page    │ │  Page    │      │
-│   └──────────┘ └──────────┘ └──────────┘ └──────────┘      │
+│   └──────────┘ └──────────┘ └──────────┘ └──────────┘       │
 │         │            │            │            │            │
 │         └────────────┴─────┬──────┴────────────┘            │
 │                            │                                │
-│                     fetch("/api/...")                        │
+│                     fetch("/api/...")                       │
 └────────────────────────────┼────────────────────────────────┘
                              │  HTTP (REST)
                              │  Port 5173 → proxied to 8080
 ┌────────────────────────────┼────────────────────────────────┐
-│                    BACKEND (Spring Boot)                     │
+│                    BACKEND (Spring Boot)                    │
 │                            │                                │
 │   ┌────────────────────────▼────────────────────────┐       │
-│   │              REST Controllers                    │       │
-│   │  ┌──────────────┐ ┌────────────┐ ┌────────────┐│       │
-│   │  │AuthController│ │EventControl│ │StudentContr││       │
+│   │              REST Controllers                   │       │
+│   │  ┌──────────────┐ ┌────────────┐ ┌────────────┐ │       │
+│   │  │AuthController│ │EventControl│ │StudentContr│ │       │
 │   │  │  /api/auth   │ │ /api/events│ │ /api/student││       │
-│   │  └──────┬───────┘ └─────┬──────┘ └─────┬──────┘│       │
+│   │  └──────┬───────┘ └─────┬──────┘ └─────┬──────┘ │       │
 │   └─────────┼───────────────┼───────────────┼───────┘       │
 │             │               │               │               │
 │   ┌─────────▼───────────────▼───────────────▼───────┐       │
-│   │              Service Layer                       │       │
-│   │  ┌───────────┐ ┌────────────┐ ┌──────────────┐ │       │
-│   │  │AuthService│ │EventService│ │SessionLogSvc │ │       │
-│   │  └───────────┘ └────────────┘ └──────────────┘ │       │
-│   │  ┌────────────┐                                  │       │
-│   │  │EmailService│                                  │       │
-│   │  └────────────┘                                  │       │
+│   │              Service Layer                       │      │
+│   │  ┌───────────┐ ┌────────────┐ ┌──────────────┐   │      │
+│   │  │AuthService│ │EventService│ │SessionLogSvc │   │      │
+│   │  └───────────┘ └────────────┘ └──────────────┘   │      │
+│   │  ┌────────────┐                                  │      │
+│   │  │EmailService│                                  │      │
+│   │  └────────────┘                                  │      │
 │   └─────────┬───────────────┬───────────────────────┘       │
 │             │               │                               │
 │   ┌─────────▼───────────────▼───────────────────────┐       │
-│   │          Firebase Admin SDK                      │       │
-│   │   FirebaseConfig (initialized at startup)        │       │
+│   │          Firebase Admin SDK                     │       │
+│   │   FirebaseConfig (initialized at startup)       │       │
 │   └─────────────────────────┬───────────────────────┘       │
 └─────────────────────────────┼───────────────────────────────┘
                               │  HTTPS (gRPC)
 ┌─────────────────────────────┼───────────────────────────────┐
-│                    FIREBASE (Google Cloud)                    │
-│                             │                                │
-│   ┌─────────────────────────▼──────────────────────────┐     │
-│   │              Firestore Database                     │     │
-│   │   ┌──────────────┐  ┌──────────────┐               │     │
-│   │   │  "events"    │  │  "users"     │               │     │
-│   │   │  collection  │  │  collection  │               │     │
-│   │   └──────────────┘  └──────────────┘               │     │
-│   └────────────────────────────────────────────────────┘     │
-│   ┌────────────────────────────────────────────────────┐     │
-│   │              Firebase Authentication                │     │
-│   │   (Email/Password with YorkU domain restriction)    │     │
-│   └────────────────────────────────────────────────────┘     │
+│                    FIREBASE (Google Cloud)                  │
+│                             │                               │
+│   ┌─────────────────────────▼──────────────────────────┐    │
+│   │              Firestore Database                    │    │ 
+│   │   ┌──────────────┐  ┌──────────────┐               │    │
+│   │   │  "events"    │  │  "users"     │               │    │
+│   │   │  collection  │  │  collection  │               │    │
+│   │   └──────────────┘  └──────────────┘               │    │
+│   └────────────────────────────────────────────────────┘    │
+│   ┌────────────────────────────────────────────────────┐    │
+│   │              Firebase Authentication                │   │
+│   │   (Email/Password with YorkU domain restriction)    │   │
+│   └────────────────────────────────────────────────────┘    │
 └──────────────────────────────────────────────────────────────┘
 ```
 
@@ -272,9 +272,9 @@ users/
 
 ```
 ┌──────────┐        ┌──────────────┐       ┌─────────────────┐
-│  SignUp   │──POST──▶ AuthController │──────▶ AuthService      │
-│  Page     │        │ /api/auth/    │       │                 │
-└──────────┘        │ register      │       │ 1. Validate     │
+│  SignUp   │──POST──▶ AuthController │──────▶ AuthService   │
+│  Page     │        │ /api/auth/    │     │                  │
+└──────────┘        │ register      │      │ 1. Validate      │
                     └──────────────┘       │    @yorku.ca     │
                                            │ 2. Create user   │
                                            │    in Firebase   │
@@ -286,13 +286,13 @@ users/
                                            └─────────────────┘
 
 ┌──────────┐        ┌──────────────┐       ┌─────────────────┐
-│  SignIn   │──POST──▶ AuthController │──────▶ AuthService      │
-│  Page     │        │ /api/auth/    │       │                 │
-└──────────┘        │ login         │       │ 1. Fetch user   │
-                    └──────────────┘       │ 2. Check email   │
-                                           │    verified      │
-                                           │ 3. Return        │
-                                           │    session token │
+│  SignIn   │──POST──▶ AuthController │──────▶ AuthService  │
+│  Page     │       │ /api/auth/    │      │                 │
+└──────────┘        │ login         │      │ 1. Fetch user   │
+                    └──────────────┘       │ 2. Check email  │
+                                           │    verified     │
+                                           │ 3. Return       │
+                                           │    session token│
                                            └─────────────────┘
 ```
 
