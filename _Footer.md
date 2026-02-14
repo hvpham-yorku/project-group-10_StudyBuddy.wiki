@@ -15,13 +15,13 @@ ITR 1 establishes the foundational structure of the application to support futur
 
 ## Tech Stack
 
-- Frontend: React
-- Backend: Spring Boot (Java)
-- Database: Stub/In-Memory (ITR1)
-- Build Tool: Maven
-- Testing: JUnit
-- Version Control: Git/GitHub
-- Project Management: Jira
+- **Frontend:** React (JavaScript), Vite (build tool & dev server), CSS.
+- **Backend:** Spring Boot (Java), Maven (build & dependency management), RESTful API design
+- **Database:** Stub / In-Memory Database (ITR1)
+- **Testing:** JUnit unit tests 
+- **Authentication & Services:** AuthController, AuthService, EmailService, FirebaseConfig
+- **Version Control & Project Management:** Git, Jira
+- **Containerization:** Dockerfile included in repository
 
 
 ## Documentation
