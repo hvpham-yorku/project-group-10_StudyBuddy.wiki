@@ -34,5 +34,5 @@ ITR 1 establishes the foundational structure of the application to support futur
 
 [Structure](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Structure#-frontend-structure) - Codebase Structure Organization
 
-[Testing]() - Running and writing tests
+[Testing](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Testing#-testing-overview) - Running and writing tests
 
