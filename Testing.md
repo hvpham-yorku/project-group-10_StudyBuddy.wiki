@@ -3,12 +3,12 @@
 StudyBuddy includes comprehensive unit testing focused on validating backend logic and data integrity. All core backend components are tested using JUnit 5 and Maven.
 
 # Test Coverage
-✅ Student Model
-✅ Event Model
-✅ StubDatabase
-✅ Authentication Logic
-✅ Session Log Handling
-✅ Edge Case Handling
+> ✅ Student Model
+> ✅ Event Model
+> ✅ StubDatabase
+> ✅ Authentication Logic
+> ✅ Session Log Handling
+> ✅ Edge Case Handling
 
 ***
 
