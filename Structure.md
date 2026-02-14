@@ -1,4 +1,4 @@
-# 📦 Frontend Structure
+# Frontend Structure
 ```
 Frontend/
 ├── index.html                # Root HTML entry (Vite mount point)
@@ -28,7 +28,7 @@ Frontend/
     └── shrunken_logo.webp
 ```
 
-# 🖥 Backend Structure
+# Backend Structure
 **Framework: Spring Boot (Java + Maven)**
 
 ```
@@ -73,14 +73,14 @@ StudyBuddy/
 └── target/                           # Compiled output
 ```
 
-# 🧪 Testing Structure
+# Testing Structure
 ```
 src/test/java/ca/yorku/my/StudyBuddy/
 ├── EventTests.java
 └── StudentTests.java
 ```
 
-# 🔄 Full System Flow
+# Full System Flow
 1. User signs up via SignUp.jsx
 2. Auth request → AuthController
 3. Student stored in StubDatabase
@@ -89,7 +89,7 @@ src/test/java/ca/yorku/my/StudyBuddy/
 6. Session logs tracked via SessionLogService
 7. Frontend displays events & logs via EventCard + SessionLog
 
-# 🐳 Dev & Deployment Files
+# Dev & Deployment Files
 
 Root: `Dockerfile`, `.dockerignore`, `.gitignore`
 
