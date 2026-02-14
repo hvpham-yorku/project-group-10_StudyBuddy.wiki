@@ -4,10 +4,15 @@ StudyBuddy includes comprehensive unit testing focused on validating backend log
 
 # Test Coverage
 > ✅ Student Model
+
 > ✅ Event Model
+
 > ✅ StubDatabase
+
 > ✅ Authentication Logic
+
 > ✅ Session Log Handling
+
 > ✅ Edge Case Handling
 
 ***
