@@ -157,14 +157,4 @@ Test classes include:
 
 ---
 
-## ITR1 Notes
 
-Iteration 1 includes:
-
-- React frontend (Vite-based)
-- Spring Boot backend (REST API)
-- Firebase integration
-- Stub / in-memory components
-- Automated JUnit tests
-- Dockerfile for containerization
-- Proper Git versioning with ITR1 tag
