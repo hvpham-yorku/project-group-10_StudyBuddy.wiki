@@ -1,75 +1,127 @@
 # Setup & Installation
 
-This page explains how to run StudyBuddy locally (recommended) and using Docker.
+This page describes how to run StudyBuddy using Docker (recommended) or manual local setup.
 
 ---
 
-## Prerequisites
+## Option 1: Docker Deployment 
 
-- Java (JDK 17+ recommended)
-- Node.js (18+ recommended)
-- npm
-- (Optional) Docker
+### Prerequisites
 
----
+- Docker
+- Git
 
-## Option A: Run Locally 
-
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/hvpham-yorku/project-group-10_StudyBuddy
+git clone https://github.com/hvpham-yorku/project-group-10_StudyBuddy.git
+cd project-group-10_StudyBuddy
+```
+
+### Step 2: Configure Firebase Firestore (Required)
+
+This project uses Firebase Firestore for event storage.
+
+1. Go to Firebase Console
+2. Create or select a Firebase project
+3. Create a Firestore database
+4. Navigate to **Project Settings → Service Accounts**
+5. Click **Generate New Private Key**
+6. Download the JSON file
+7. Rename it to:
+
+```
+serviceAccountKey.json
+```
+
+8. Place it inside:
+
+```
+StudyBuddy/src/main/resources/
+```
+
+### Step 3: Build and Run
+
+```bash
+docker build -t studybuddy .
+docker run -p 8080:8080 studybuddy
+```
+
+### Step 4: Access the Application
+
+Open your browser and go to:
+
+```
+http://localhost:8080
+```
+
+> Note: Docker runs the backend service. If frontend assets are not bundled into the Docker image, start the frontend separately (see Manual Setup).
+
+---
+
+## Option 2: Manual Setup (Windows & Mac)
+
+### Prerequisites
+
+- Java 21 (JDK 21)
+- Node.js (v22 or higher)
+- Git
+- Maven (or use included Maven wrapper)
+
+---
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/hvpham-yorku/project-group-10_StudyBuddy.git
 cd project-group-10_StudyBuddy
 ```
 
 ---
 
-### 2. Run Backend (Spring Boot)
+### Step 2: Configure Firebase Firestore (Required)
 
-Navigate to the backend folder:
+1. Go to Firebase Console
+2. Create a new Firebase project (if needed)
+3. Create a Firestore database
+4. Navigate to **Project Settings → Service Accounts**
+5. Click **Generate New Private Key**
+6. Download the JSON file
+7. Save it as:
+
+```
+StudyBuddy/src/main/resources/serviceAccountKey.json
+```
+
+This file contains the Firestore credentials required for backend authentication.
+
+---
+
+### Step 3: Start the Backend (Terminal 1)
+
+#### Windows
+
+```bash
+cd StudyBuddy
+mvnw.cmd spring-boot:run
+```
+
+#### Mac / Linux
 
 ```bash
 cd StudyBuddy
 ./mvnw spring-boot:run
 ```
 
-Backend will run on:
+Backend runs at:
 
 ```
 http://localhost:8080
 ```
 
-### Firebase Setup (Required for Event Functionality)
-
-This project uses Firebase (Firestore).
-
-1. Go to Firebase Console
-2. Create or select a project
-3. Generate a Service Account private key
-4. Download the JSON file
-5. Rename it to:
-
-```
-serviceAccountKey.json
-```
-
-6. Place it inside:
-
-```
-StudyBuddy/src/main/resources/
-```
-
-Firebase is initialized in:
-
-```
-FirebaseConfig.java
-```
-
 ---
 
-### 3. Run Frontend (React + Vite)
-
-Open a new terminal in the project root:
+### Step 4: Start the Frontend (Terminal 2)
 
 ```bash
 cd Frontend
@@ -77,38 +129,21 @@ npm install
 npm run server
 ```
 
-Vite will start the development server.
-
-Typical local address:
+Frontend runs at:
 
 ```
 http://localhost:5173
 ```
 
----
-
-## Option B: Run with Docker
-
-From the project root:
-
-```bash
-docker build -t studybuddy-app .
-docker run -p 8080:8080 studybuddy-app
-```
-
-Then open:
-
-```
-http://localhost:8080
-```
+> Ensure the backend is running before using the frontend interface.
 
 ---
 
-## Running Tests
+## Running Unit Tests
 
-Backend unit tests are implemented using JUnit.
+JUnit tests are included for domain and business logic classes.
 
-To run all tests:
+To execute all backend tests:
 
 ```bash
 cd StudyBuddy
@@ -117,41 +152,19 @@ cd StudyBuddy
 
 Test classes include:
 
-- EventTests
-- StudentTests
+- EventTests.java
+- StudentTests.java
 
 ---
 
-## Common Issues
-
-### Maven Wrapper Permission (Mac/Linux)
-
-If permission is denied:
-
-```bash
-chmod +x mvnw
-```
-
-### Email Configuration
-
-If email functionality is enabled, configure:
-
-- `spring.mail.username`
-- `spring.mail.password`
-
-in `application.properties` or as environment variables.
-
----
-
-## ITR1 Contents
+## ITR1 Notes
 
 Iteration 1 includes:
 
 - React frontend (Vite-based)
 - Spring Boot backend (REST API)
-- Stub / in-memory database components
 - Firebase integration
-- Basic working GUI
-- Automated unit tests
+- Stub / in-memory components
+- Automated JUnit tests
 - Dockerfile for containerization
-- Proper Git versioning and ITR1 tag
+- Proper Git versioning with ITR1 tag
