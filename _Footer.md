@@ -18,7 +18,11 @@ ITR 1 establishes the foundational structure of the application to support futur
 # Documentation
 
 [Home]() - Introduction to Study Buddy
+
 [Architecture]() - System design and data flow
+
 [Setup & Installation]() - Complete deployment guide
+
 [Structure](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Structure#-frontend-structure) - Codebase Structure Organization
+
 [Testing]() - Running and writing tests
