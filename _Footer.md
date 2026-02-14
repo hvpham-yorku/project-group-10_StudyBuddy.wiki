@@ -13,9 +13,18 @@ The system is built using a React frontend and a Spring Boot backend, following 
 
 ITR 1 establishes the foundational structure of the application to support future enhancements such as advanced matching features, improved UI/UX, and persistent database integration.
 
+## Tech Stack
+
+- Frontend: React
+- Backend: Spring Boot (Java)
+- Database: Stub/In-Memory (ITR1)
+- Build Tool: Maven
+- Testing: JUnit
+- Version Control: Git/GitHub
+- Project Management: Jira
 
 
-# Documentation
+## Documentation
 
 [Home]() - Introduction to Study Buddy
 
