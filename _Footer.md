@@ -3,3 +3,12 @@
 Course: EECS 2311 Winter 2026  
 Team: Group 10  
 Repo: [project-group-10-studybuddy](https://github.com/hvpham-yorku/project-group-10_StudyBuddy)
+
+## Overview
+
+StudyBuddy is a full-stack web application designed to help York University students find and organize study sessions based on shared courses and academic interests. The platform enables users to create and manage their profiles, browse or host study events, and track their study activity in a structured and secure environment.
+
+The system is built using a React frontend and a Spring Boot backend, following a layered architecture that separates presentation, business logic, and data access concerns. Iteration 1 focuses on implementing the core domain models, authentication infrastructure, stub database functionality, and a basic working GUI that supports all completed user stories.
+
+This iteration establishes the foundational structure of the application to support future enhancements such as advanced matching features, improved UI/UX, and persistent database integration.
+
