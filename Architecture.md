@@ -379,3 +379,5 @@ Spring Boot (port 8080)        Vite Dev Server (port 5173)
 | Authentication | Firebase Auth | Admin SDK 9.2.0 |
 | Email | Spring Boot Mail (Gmail SMTP) | — |
 | Containerization | Docker | Multi-stage build |
+
+
