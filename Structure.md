@@ -92,5 +92,7 @@ src/test/java/ca/yorku/my/StudyBuddy/
 # 🐳 Dev & Deployment Files
 
 Root: `Dockerfile`, `.dockerignore`, `.gitignore`
+
 Backend: `pom.xml (Maven dependencies)`
+
 Frontend: `package.json`, `vite.config.js`
