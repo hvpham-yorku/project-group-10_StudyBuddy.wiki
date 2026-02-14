@@ -11,7 +11,7 @@ StudyBuddy is a full-stack web application designed to help York University stud
 
 The system is built using a React frontend and a Spring Boot backend, following a layered architecture that separates presentation, business logic, and data access concerns. Iteration 1 focuses on implementing the core domain models, authentication infrastructure, stub database functionality, and a basic working GUI that supports all completed user stories.
 
-This iteration establishes the foundational structure of the application to support future enhancements such as advanced matching features, improved UI/UX, and persistent database integration.
+ITR 1 establishes the foundational structure of the application to support future enhancements such as advanced matching features, improved UI/UX, and persistent database integration.
 
 
 
