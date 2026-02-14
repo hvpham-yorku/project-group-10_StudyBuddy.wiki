@@ -1,4 +1,4 @@
-# 🧪 Testing Overview
+# Testing Overview
 
 StudyBuddy includes comprehensive unit testing focused on validating backend logic and data integrity. All core backend components are tested using JUnit 5 and Maven.
 
@@ -17,14 +17,14 @@ StudyBuddy includes comprehensive unit testing focused on validating backend log
 
 The tests ensure constructors, getters, setters, database interactions, and failure scenarios behave as expected.
 
-# 📂 Test Structure
+# Test Structure
 ```
 src/test/java/ca/yorku/my/StudyBuddy/
 ├── EventTests.java
 └── StudentTests.java
 ```
 
-# 🛠 Test Environment
+# Test Environment
 
 Framework: JUnit 5
 
