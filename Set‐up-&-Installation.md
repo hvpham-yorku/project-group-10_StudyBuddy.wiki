@@ -1,4 +1,4 @@
-# Setup & Installation
+# Setup & Installation - Guide
 
 This page describes how to run StudyBuddy using Docker (recommended) or manual local setup.
 
