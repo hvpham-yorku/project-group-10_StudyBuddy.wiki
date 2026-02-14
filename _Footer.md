@@ -12,9 +12,12 @@ The system is built using a React frontend and a Spring Boot backend, following 
 
 This iteration establishes the foundational structure of the application to support future enhancements such as advanced matching features, improved UI/UX, and persistent database integration.
 
-Documentation
-🏠 [Home]() - Introduction to Study Buddy
-🏗️ [Architecture]() - System design and data flow
-📖 [Setup & Installation]() - Complete deployment guide
-📂 [Structure]() - Codebase Structure Organization
-🧪 [Testing]() - Running and writing tests
+
+
+# Documentation
+
+##[Home]() - Introduction to Study Buddy
+##[Architecture]() - System design and data flow
+##[Setup & Installation]() - Complete deployment guide
+##[Structure]() - Codebase Structure Organization
+##[Testing]() - Running and writing tests
