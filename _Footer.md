@@ -17,8 +17,8 @@ This iteration establishes the foundational structure of the application to supp
 
 # Documentation
 
-##[Home]() - Introduction to Study Buddy
-##[Architecture]() - System design and data flow
-##[Setup & Installation]() - Complete deployment guide
-##[Structure]() - Codebase Structure Organization
-##[Testing]() - Running and writing tests
+## [Home]() - Introduction to Study Buddy
+## [Architecture]() - System design and data flow
+## [Setup & Installation]() - Complete deployment guide
+## [Structure]() - Codebase Structure Organization
+## [Testing]() - Running and writing tests
