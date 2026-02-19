@@ -96,7 +96,7 @@ ChatInboxDTO | Output | The row in the "My Messages" list.• chatId• chatName
 ### Event Model
 Managed by `EventDAO`
 
-| Field | Type | Description |`
+| Field | Type | Description |
 |-------|------|-------------|
 | `eventId` | `String` | Auto-generated Firestore document ID |
 | `hostId` | `String` | Creator's user ID |
