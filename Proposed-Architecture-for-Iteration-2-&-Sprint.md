@@ -1,113 +1,119 @@
 # Proposed Architecture for Iteration 2 & Sprint
 
-## Purpose
-1. Keep the architecture from Iteration 1, but define implementation-ready classes and methods.
-2. Standardize frontend/backend data flow and API contracts so task delegation is clear.
-
 ## Architecture Overview
 1. Frontend (React + Vite) sends JSON requests to backend controllers.
-2. Controllers map JSON to DTOs and handle HTTP concerns (status codes, request validation, auth header parsing).
-3. Services execute business logic (profile, events, chat, auth).
+2. Controllers map JSON to request models/DTOs and handle HTTP concerns (status codes, validation, auth header parsing).
+3. Services execute business logic (auth, events, chat).
 4. DAOs handle Firestore read/write operations only.
-5. DTOs define request/response payloads between frontend and backend.
+5. Models/DTOs define request/response payloads between frontend and backend.
 
-> **Note:** DAO is not "setters/getters." DAO is the data access layer (`save`, `findById`, `update`, `delete`).
+> **Note:** DAO is not "setters/getters." DAO is the data access layer (`create`, `save`, `findById`, query helpers).
+
+---
 
 ## Service Components (Business Logic Layer)
 
-### UserService
-
-- `void initializeProfile(String firebaseUid, String email, String studentNumber)`
-  - Creates a Student document in Firestore and validates YorkU email domain.
-- `ProfileDTO getProfile(String targetId, String viewerId)`
-  - Returns profile fields based on viewer relationship (friend/blocked/public).
-- `void updateProfile(String studentId, ProfileDTO newData)`
-  - Updates profile fields like study vibe and bio.
-- `void addCourse(String studentId, String courseCode)`
-  - Validates and appends course to student course list.
-- `void blockStudent(String blockerId, String blockeeId)`
-  - Adds `blockeeId` to blocked list and enforces visibility restrictions.
+## ✅ Implemented Services (Current Code)
 
 ### AuthService
 
-- `DecodedToken verifyIdToken(String bearerToken)`
-  - Verifies Firebase ID token from `Authorization` header.
-- `AuthContextDTO extractUserContext(DecodedToken token)`
-  - Extracts `uid`, `email`, `emailVerified`, `authTime`, and claims.
-- `void ensureAuthorized(String actorUid, String resourceOwnerUid, String action)`
-  - Enforces resource-level authorization checks.
-- `void sendYorkuOtp(String email)`
-  - Sends one-time signup code to YorkU email.
-- `boolean verifyYorkuOtp(String email, String code)`
-  - Verifies OTP value, expiry, and retry constraints.
-- `RegistrationResultDTO completeRegistration(RegistrationRequestDTO request)`
-  - Finalizes registration only after OTP verification succeeds.
+- `String registerUser(Student student, String password)`
+  - Restricts registration to YorkU domains (`@yorku.ca`, `@my.yorku.ca`), creates Firebase Auth user, sends verification email, stores Student profile in Firestore.
+- `String loginUser(String email)`
+  - Loads Firebase Auth user and denies login if email is not verified.
+- `String generateResetLink(String email)`
+  - Verifies user existence and sends password reset link by email.
 
 ### EventService
 
-- `void createEvent(String hostId, CreateEventDTO eventData)`
-  - Creates event and validates start time and location constraints.
-- `List<EventMapPinDTO> getEventsNearby(Location center, double radiusKm)`
-  - Returns active nearby events for map view.
-- `void rsvpToEvent(String studentId, String eventId, RsvpStatus status)`
-  - Updates RSVP list and enforces capacity.
-- `void cancelEvent(String hostId, String eventId)`
-  - Cancels event and notifies RSVP participants.
+- `Event createEvent(Event event)`
+  - Creates an event document in Firestore and writes generated `eventId` back.
+- `List<Event> getAllEvents()`
+  - Returns all Firestore events.
+- `boolean deleteEvent(String eventId, String userId)`
+  - Deletes event only when request user is the event host.
 
 ### ChatService
 
-- `String createDirectChat(String userA, String userB)`
-  - Creates one-to-one chat document.
-- `String createEventChat(String eventId)`
-  - Creates event-tied group chat document.
-- `void deleteChat(String chatId)`
-  - Deletes chat (for example, when event is removed).
-- `void sendMessage(String senderId, String chatId, String content)`
-  - Writes message to `chats/{chatId}/messages`.
-- `List<MessageResponseDTO> getChatMessages(String chatId, int limit)`
-  - Returns latest messages with pagination limit.
+- `String extractActorId(String authorizationHeader)`
+  - Validates `Authorization: Bearer <actorId>` format and extracts actor identity.
+- `Chat createDirectChat(String actorId, CreateDirectChatRequest request)`
+  - Validates participants, enforces actor membership, de-duplicates existing direct chat.
+- `Chat createEventChat(String actorId, String eventId, CreateEventChatRequest request)`
+  - Validates event exists and actor is eligible (host/participant), creates or reuses event chat.
+- `MessageResponseDTO sendMessage(String actorId, String chatId, SendMessageDTO request)`
+  - Enforces chat participation and currently allows sending **TEXT only**.
+- `PagedMessagesResponse getChatMessages(String actorId, String chatId, int limit, String before)`
+  - Returns paginated message history with cursor support (`before`).
+- `boolean hasCompletedSharedSession(String userA, String userB)`
+  - Session 3 groundwork method; checks overlap in attended events.
 
-## Data Transfer Objects (DTOs)
+---
 
-DTOs are simple data classes used for API input/output (no business logic).
+## 🔜 Planned Services (Not Implemented Yet)
 
-### Student DTOs
+### UserService (Planned)
+- `void initializeProfile(String firebaseUid, String email, String studentNumber)`
+- `ProfileDTO getProfile(String targetId, String viewerId)`
+- `void updateProfile(String studentId, ProfileDTO newData)`
+- `void addCourse(String studentId, String courseCode)`
+- `void blockStudent(String blockerId, String blockeeId)`
 
-| DTO Name | Direction | Purpose & Fields |
+> Kept here intentionally so the original sprint intent is not lost, but these methods are not active in current backend code.
+
+### Future Auth Extensions (Planned)
+- Token verification/context extraction DTO flow.
+- OTP-based YorkU registration workflow.
+
+### Future Event Extensions (Planned)
+- Nearby map query, RSVP workflow, event cancellation notifications.
+
+### Future Chat Extensions (Planned)
+- Attachment/link send behavior, typing indicators, chat deletion cascade.
+
+---
+
+## Data Transfer Objects (DTOs / Request-Response Models)
+
+DTOs are simple data classes for API input/output (no business logic).
+
+## ✅ Implemented DTOs / Request Models
+
+### Chat DTOs (Implemented)
+
+| Name | Direction | Fields |
 |---|---|---|
-| `StudentRegistrationDTO` | Input (Frontend → Backend) | Sign-up input: `email`, `fullName`, `studentNumber`, optional `password` depending on flow |
-| `StudentUpdateDTO` | Input (Frontend → Backend) | Profile edits: `bio`, `studyVibe`, `profilePicUrl` |
-| `StudentProfileDTO` | Output (Backend → Frontend) | Profile card response: `fullName`, `program`, `courses`, `isFriend` |
+| `CreateDirectChatRequest` | Input | `userA`, `userB` |
+| `CreateEventChatRequest` | Input | `chatName`, `participantIds` |
+| `SendMessageDTO` | Input | `chatId`, `content`, `type` |
+| `MessageResponseDTO` | Output | `messageId`, `chatId`, `senderId`, `senderName`, `content`, `timestamp`, `type`, `isMine` |
+| `ChatInboxDTO` | Output | `chatId`, `chatName`, `lastMessagePreview`, `unreadCount` |
+| `PagedMessagesResponse` | Output | `messages`, `nextCursor`, `hasMore` |
 
-### Auth DTOs
+## 🔜 Planned DTOs (Not Implemented Yet)
 
-| DTO Name | Direction | Purpose & Fields |
-|---|---|---|
-| `SignupStartDTO` | Input | Starts YorkU verification: `email` |
-| `VerifyOtpDTO` | Input | OTP verification: `email`, `code` |
-| `RegistrationRequestDTO` | Input | Final registration payload after OTP |
-| `AuthContextDTO` | Output/Internal | `uid`, `email`, `emailVerified`, `claims` |
-| `RegistrationResultDTO` | Output | Registration result: `userId`, `status`, `message` |
+### Student DTOs (Planned)
+- `StudentRegistrationDTO`
+- `StudentUpdateDTO`
+- `StudentProfileDTO`
 
-### Event DTOs
+### Auth DTOs (Planned)
+- `SignupStartDTO`
+- `VerifyOtpDTO`
+- `RegistrationRequestDTO`
+- `AuthContextDTO`
+- `RegistrationResultDTO`
 
-| DTO Name | Direction | Purpose & Fields |
-|---|---|---|
-| `CreateEventDTO` | Input | Create event form: `title`, `courseCode`, `startTime`, `location`, `maxCapacity` |
-| `EventMapPinDTO` | Output | Lightweight map pin: `eventId`, `lat`, `lng`, `type` |
-| `EventDetailsDTO` | Output | Full event detail: `fullDescription`, `hostName`, `attendeeCount`, `amIGoing` |
+### Event DTOs (Planned)
+- `CreateEventDTO`
+- `EventMapPinDTO`
+- `EventDetailsDTO`
 
-### Chat DTOs
-
-| DTO Name | Direction | Purpose & Fields |
-|---|---|---|
-| `SendMessageDTO` | Input | Message payload: `chatId`, `content`, `type` |
-| `MessageResponseDTO` | Output | Rendered message: `messageId`, `senderName`, `timestamp`, `isMine` |
-| `ChatInboxDTO` | Output | Inbox row: `chatId`, `chatName`, `lastMessagePreview`, `unreadCount` |
+---
 
 ## Models / DAO Definitions
 
-### Event Model (managed by `EventDAO`)
+### Event Model (Current Firestore-backed fields)
 
 | Field | Type | Description |
 |---|---|---|
@@ -117,12 +123,12 @@ DTOs are simple data classes used for API input/output (no business logic).
 | `course` | `String` | Course code |
 | `location` | `String` | Study location |
 | `description` | `String` | Event details |
-| `startTime` | `Timestamp` or `Instant` | Internal time type |
-| `endTime` | `Timestamp` or `Instant` | Internal time type |
+| `startTime` | `String` | Stored as string in current model |
+| `endTime` | `String` | Stored as string in current model |
 | `maxCapacity` | `int` | Max participants |
 | `participantIds` | `List<String>` | Participant user IDs |
 
-### Student Model (managed by `StudentDAO`)
+### Student Model (Current fields)
 
 | Field | Type | Description |
 |---|---|---|
@@ -134,38 +140,99 @@ DTOs are simple data classes used for API input/output (no business logic).
 | `program` | `String` | Academic program |
 | `bio` | `String` | Short biography |
 | `profilePic` | `String` | Profile image URL |
-| `courses` | `List<String>` | Enrolled courses |
+| `courses` | `String[]` | Enrolled courses |
 | `attendedEventIds` | `List<String>` | Attended events |
 
 ### Chat Model (managed by `ChatDAO`)
 
 | Field | Type | Description |
 |---|---|---|
-| `chatId` | `String` | Unique ID (`userA_userB` or event-based ID) |
-| `type` | `String` | `DIRECT` or `EVENT` |
-| `relatedId` | `String` | Linked event ID if type is `EVENT` |
+| `chatId` | `String` | Unique ID (`userA_userB` for direct, `event_<eventId>` for event chat) |
+| `type` | `ChatType` | `DIRECT` or `EVENT` |
+| `relatedId` | `String` | Linked event ID when type is `EVENT` |
 | `chatName` | `String` | Display title |
-| `chatImage` | `String` | Chat icon URL |
+| `chatImage` | `String` | Chat icon URL (optional) |
 | `participantIds` | `List<String>` | Participant UIDs |
-| `lastMessage` | `Map<String, Object>` | Latest message preview |
+| `lastMessage` | `LastMessagePreview` | Latest message preview object |
+
+### LastMessagePreview Model
+
+| Field | Type | Description |
+|---|---|---|
+| `senderId` | `String` | Last sender ID |
+| `content` | `String` | Last message text |
+| `type` | `MessageType` | Message type |
+| `timestamp` | `String` | Last message timestamp |
 
 ### Message Model (sub-collection: `chats/{chatId}/messages`)
 
 | Field | Type | Description |
 |---|---|---|
 | `messageId` | `String` | Firestore document ID |
+| `chatId` | `String` | Parent chat ID |
 | `senderId` | `String` | Sender UID |
-| `senderName` | `String` | Cached display name |
+| `senderName` | `String` | Cached display name (currently actor ID) |
 | `content` | `String` | Text content |
-| `timestamp` | `Timestamp` or `Instant` | Internal time type |
-| `type` | `String` | `TEXT`, `IMAGE`, `LOCATION` |
+| `timestamp` | `String` | Stored timestamp string |
+| `timestampEpochMillis` | `long` | Numeric sort key for pagination |
+| `type` | `MessageType` | Enum values: `TEXT`, `LINK`, `FILE` |
+
+### Enum Definitions
+
+- `ChatType`: `DIRECT`, `EVENT`
+- `MessageType`: `TEXT`, `LINK`, `FILE`
+
+> **behavior note:** Although `MessageType` includes `LINK` and `FILE`, sending is currently validated to allow `TEXT` only.
+
+---
+
+## DAO Interfaces (Current)
+
+### `ChatDAO`
+- `Chat create(Chat chat)`
+- `Chat save(Chat chat)`
+- `Optional<Chat> findById(String chatId)`
+- `Optional<Chat> findDirectByParticipants(String userA, String userB)`
+- `Optional<Chat> findByRelatedIdAndType(String relatedId, ChatType type)`
+
+### `MessageDAO`
+- `Message create(String chatId, Message message)`
+- `Message save(String chatId, Message message)`
+- `Optional<Message> findById(String chatId, String messageId)`
+- `List<Message> listMessages(String chatId, int limit, String beforeCursor)`
+
+---
+
+## API Surface (Current Chat + Existing Auth/Event)
+
+### Chat Endpoints
+- `POST /api/chats/direct`
+- `POST /api/chats/event/{eventId}`
+- `POST /api/chats/{chatId}/messages`
+- `GET /api/chats/{chatId}/messages?limit={n}&before={messageId?}`
+
+### Event Endpoints
+- `POST /api/events`
+- `GET /api/events`
+- `DELETE /api/events/{eventId}?userId={uid}`
+
+### Auth Endpoints
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `POST /api/auth/reset-password`
+
+---
 
 ## API Error Contract
 
 | Status | Meaning | Typical Cases |
 |---|---|---|
-| `401 Unauthorized` | Not authenticated | Missing, invalid, or expired token |
-| `403 Forbidden` | Authenticated but not allowed | Resource ownership or policy denied |
-| `404 Not Found` | Resource missing | User, event, or chat does not exist |
-| `409 Conflict` | State conflict | Duplicate registration, already RSVP'd |
-| `422 Unprocessable Entity` | Validation failed | Invalid course code, bad OTP format |
+| `401 Unauthorized` | Not authenticated | Missing/invalid Authorization header, malformed bearer token |
+| `403 Forbidden` | Authenticated but not allowed | Non-participant sending to chat, non-host deleting event |
+| `404 Not Found` | Resource missing | Event/chat/message does not exist |
+| `422 Unprocessable Entity` | Validation failed | Missing required fields, invalid limit, unsupported message type for current session scope |
+| `500 Internal Server Error` | Unexpected backend failure | Firestore/Firebase failure, uncaught server exception |
+
+> `409 Conflict` remains a valid future status for workflows like duplicate registration or RSVP conflicts, but it is not currently a primary return path in the implemented chat flow.
+
+---
