@@ -3,7 +3,7 @@
 ## Architecture Overview
 1. Frontend (React + Vite) sends JSON requests to backend controllers.
 2. Controllers map JSON to request models/DTOs and handle HTTP concerns (status codes, validation, auth header parsing).
-3. Services execute business logic (auth, events, chat).
+3. Services execute business logic (auth, events, chat, uploads).
 4. DAOs handle Firestore read/write operations only.
 5. Models/DTOs define request/response payloads between frontend and backend.
 
@@ -13,7 +13,7 @@
 
 ## Service Components (Business Logic Layer)
 
-## ✅ Implemented Services (Current Code)
+## Implemented Services (Current Code)
 
 ### AuthService
 
@@ -42,15 +42,24 @@
 - `Chat createEventChat(String actorId, String eventId, CreateEventChatRequest request)`
   - Validates event exists and actor is eligible (host/participant), creates or reuses event chat.
 - `MessageResponseDTO sendMessage(String actorId, String chatId, SendMessageDTO request)`
-  - Enforces chat participation and currently allows sending **TEXT only**.
+  - Enforces chat participation and supports `TEXT`, `LINK`, and `FILE` (with validation).
 - `PagedMessagesResponse getChatMessages(String actorId, String chatId, int limit, String before)`
   - Returns paginated message history with cursor support (`before`).
 - `boolean hasCompletedSharedSession(String userA, String userB)`
-  - Session 3 groundwork method; checks overlap in attended events.
+  - Checks overlap in attended events for friend-request eligibility.
+- `FriendRequest sendFriendRequest(String actorId, SendFriendRequestDTO request)`
+  - Enforces completed shared-session rule and creates pending friend request.
+
+### UploadService
+
+- `FileAttachmentDTO uploadAttachment(MultipartFile file, String actorId)`
+  - Validates and stores attachment in local filesystem upload directory; returns metadata + storage path.
+- `DownloadedFile loadAttachment(String actorId, String storedFileName, String requestedDownloadName)`
+  - Loads stored attachment for download endpoint response.
 
 ---
 
-## 🔜 Planned Services (Not Implemented Yet)
+## Planned Services (Not Implemented Yet)
 
 ### UserService (Planned)
 - `void initializeProfile(String firebaseUid, String email, String studentNumber)`
@@ -69,7 +78,7 @@
 - Nearby map query, RSVP workflow, event cancellation notifications.
 
 ### Future Chat Extensions (Planned)
-- Attachment/link send behavior, typing indicators, chat deletion cascade.
+- Typing indicators, chat deletion cascade.
 
 ---
 
@@ -77,7 +86,7 @@
 
 DTOs are simple data classes for API input/output (no business logic).
 
-## ✅ Implemented DTOs / Request Models
+## Implemented DTOs / Request Models
 
 ### Chat DTOs (Implemented)
 
@@ -85,12 +94,14 @@ DTOs are simple data classes for API input/output (no business logic).
 |---|---|---|
 | `CreateDirectChatRequest` | Input | `userA`, `userB` |
 | `CreateEventChatRequest` | Input | `chatName`, `participantIds` |
-| `SendMessageDTO` | Input | `chatId`, `content`, `type` |
-| `MessageResponseDTO` | Output | `messageId`, `chatId`, `senderId`, `senderName`, `content`, `timestamp`, `type`, `isMine` |
+| `SendMessageDTO` | Input | `chatId`, `content`, `type`, `file` |
+| `MessageResponseDTO` | Output | `messageId`, `chatId`, `senderId`, `senderName`, `content`, `timestamp`, `type`, `file`, `isMine` |
+| `SendFriendRequestDTO` | Input | `targetUserId` |
+| `FileAttachmentDTO` | Input/Output | `fileName`, `fileSizeBytes`, `mimeType`, `storagePath` |
 | `ChatInboxDTO` | Output | `chatId`, `chatName`, `lastMessagePreview`, `unreadCount` |
 | `PagedMessagesResponse` | Output | `messages`, `nextCursor`, `hasMore` |
 
-## 🔜 Planned DTOs (Not Implemented Yet)
+## Planned DTOs (Not Implemented Yet)
 
 ### Student DTOs (Planned)
 - `StudentRegistrationDTO`
@@ -176,13 +187,14 @@ DTOs are simple data classes for API input/output (no business logic).
 | `timestamp` | `String` | Stored timestamp string |
 | `timestampEpochMillis` | `long` | Numeric sort key for pagination |
 | `type` | `MessageType` | Enum values: `TEXT`, `LINK`, `FILE` |
+| `file` | `FileAttachmentDTO` | File metadata for `FILE` messages |
 
 ### Enum Definitions
 
 - `ChatType`: `DIRECT`, `EVENT`
 - `MessageType`: `TEXT`, `LINK`, `FILE`
 
-> **behavior note:** Although `MessageType` includes `LINK` and `FILE`, sending is currently validated to allow `TEXT` only.
+> **behavior note:** Message sending now validates by type: `TEXT` content required, `LINK` must be valid `http(s)` URL, and `FILE` requires file metadata.
 
 ---
 
@@ -201,6 +213,10 @@ DTOs are simple data classes for API input/output (no business logic).
 - `Optional<Message> findById(String chatId, String messageId)`
 - `List<Message> listMessages(String chatId, int limit, String beforeCursor)`
 
+### `FriendRequestDAO`
+- `FriendRequest create(FriendRequest request)`
+- `Optional<FriendRequest> findPendingBetween(String userA, String userB)`
+
 ---
 
 ## API Surface (Current Chat + Existing Auth/Event)
@@ -210,6 +226,11 @@ DTOs are simple data classes for API input/output (no business logic).
 - `POST /api/chats/event/{eventId}`
 - `POST /api/chats/{chatId}/messages`
 - `GET /api/chats/{chatId}/messages?limit={n}&before={messageId?}`
+- `POST /api/chats/friend-requests`
+
+### Upload Endpoints
+- `POST /api/uploads`
+- `GET /api/uploads/files/{actorId}/{fileName}?downloadName={optional}`
 
 ### Event Endpoints
 - `POST /api/events`
@@ -228,10 +249,11 @@ DTOs are simple data classes for API input/output (no business logic).
 | Status | Meaning | Typical Cases |
 |---|---|---|
 | `401 Unauthorized` | Not authenticated | Missing/invalid Authorization header, malformed bearer token |
-| `403 Forbidden` | Authenticated but not allowed | Non-participant sending to chat, non-host deleting event |
-| `404 Not Found` | Resource missing | Event/chat/message does not exist |
-| `422 Unprocessable Entity` | Validation failed | Missing required fields, invalid limit, unsupported message type for current session scope |
-| `500 Internal Server Error` | Unexpected backend failure | Firestore/Firebase failure, uncaught server exception |
+| `403 Forbidden` | Authenticated but not allowed | Non-participant sending to chat, non-host deleting event, ineligible friend request |
+| `404 Not Found` | Resource missing | Event/chat/message/file does not exist |
+| `413 Payload Too Large` | Upload too large | Multipart file exceeds configured upload limits |
+| `422 Unprocessable Entity` | Validation failed | Missing required fields, invalid limit, invalid LINK URL, invalid FILE metadata |
+| `500 Internal Server Error` | Unexpected backend failure | Firestore/Firebase failure, local I/O failure, uncaught server exception |
 
 > `409 Conflict` remains a valid future status for workflows like duplicate registration or RSVP conflicts, but it is not currently a primary return path in the implemented chat flow.
 
