@@ -145,18 +145,40 @@ All classes reside in `ca.yorku.my.StudyBuddy`:
 
 ```
 StudyBuddy/src/main/java/ca/yorku/my/StudyBuddy/
-├── StudyBuddyApplication.java    # Entry point
-├── FirebaseConfig.java           # Firebase initialization
-├── AuthController.java           # Auth REST endpoints
-├── AuthService.java              # Auth business logic
-├── EmailService.java             # SMTP email sending
-├── EventController.java          # Event REST endpoints
-├── EventService.java             # Event CRUD operations
-├── StudentController.java        # Student REST endpoints
-├── SessionLogService.java        # Session log operations
-├── Student.java                  # Student model
-├── Event.java                    # Event model
-└── StubDatabase.java             # In-memory student store
+├── StudyBuddyApplication.java        # Entry point
+
+├── FirebaseConfig.java               # Firebase initialization (Firestore, Auth)
+
+├── AuthController.java               # Auth REST endpoints (login, register)
+├── AuthService.java                  # Auth business logic (tokens, hashing)
+
+├── EmailService.java                 # SMTP / email verification / notifications
+
+├── EventController.java              # Event REST endpoints
+├── EventService.java                 # Event CRUD operations
+├── Event.java                        # Event model
+
+├── StudentController.java            # Student REST endpoints (profile, privacy, avatar)
+├── StudentService.java               # Student business logic (recommended addition)
+├── Student.java                      # Student model
+
+├── ProfileController.java            # NEW: dedicated profile endpoints (optional)
+├── ProfileService.java               # NEW: profile update logic (optional split)
+├── UpdateProfileRequest.java         # NEW: DTO for profile updates
+├── PrivacySettings.java              # NEW: model for privacy settings (optional)
+├── NotificationSettings.java         # NEW: model for notification settings (optional)
+
+├── SessionLogService.java            # Session log operations (login/logout tracking)
+
+├── StudentRepository.java            # Interface for student persistence
+├── EventRepository.java              # Interface for event persistence
+
+├── FirestoreStudentRepository.java   # Firestore implementation (prod)
+├── FirestoreEventRepository.java     # Firestore implementation (prod)
+
+├── StubStudentRepository.java        # In-memory student repo (stub)
+├── StubEventRepository.java          # In-memory event repo (stub)
+└── StubDatabase.java                 # In-memory store for stub profile
 ```
 
 ### Controllers (REST API Layer)
