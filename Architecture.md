@@ -79,6 +79,7 @@ The frontend is a **single-page application (SPA)** built with React 19 and bund
 | `Home.jsx` | `/home` | Home dashboard after login |
 | `Events.jsx` | `/events` | Event grid — create, view, and delete study events |
 | `StudentProfile.jsx` | `/profile` | Student profile management with session log |
+| `ProfileViewer.jsx`  | `/`        | View other student's profile |
 
 ### Reusable Components
 
