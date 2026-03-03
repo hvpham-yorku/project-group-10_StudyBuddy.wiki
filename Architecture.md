@@ -250,15 +250,15 @@ Controllers handle HTTP requests and delegate to services.
 | `bio` | `String` | Short biography |
 | `courses` | `String[]` | Enrolled courses |
 | `attendedEventIds` | `List<String>` | IDs of attended events |
-| `avatar` | `String` |  | Profile picture URL |
-| `year` | `String` |  | Academic year |
-| `totalStudyHours` | `int` |  | Total number of hours studying |
-| `totalEventsAttended` | `int` |  | Total number of events attended |
-| `isOnline` | `Boolean` |  | Online status |
-| `joinedDate` | `String` |  | Day that user profile was created |
-| `location` | `String` |  | Current location of user |
-| `twoFAEnabled` | `boolean` |  | 2FA status |
-| `autoTimeout` | `int` |  | Time until auto timeout |
+| `avatar` | `String` | Profile picture URL |
+| `year` | `String` | Academic year |
+| `totalStudyHours` | `int` | Total number of hours studying |
+| `totalEventsAttended` | `int` | Total number of events attended |
+| `isOnline` | `Boolean` | Online status |
+| `joinedDate` | `String` | Day that user profile was created |
+| `location` | `String` | Current location of user |
+| `twoFAEnabled` | `boolean` | 2FA status |
+| `autoTimeout` | `int` | Time until auto timeout |
 
 
 
