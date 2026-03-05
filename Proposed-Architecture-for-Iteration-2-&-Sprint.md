@@ -231,7 +231,7 @@ DTOs are simple data classes for API input/output (no business logic).
 
 ---
 
-## API Surface (Current Chat + Existing Auth/Event)
+## API Surface (Current Chat/Profile+ Existing Auth/Event)
 
 ### Chat Endpoints
 - `POST /api/chats/direct`
@@ -253,6 +253,17 @@ DTOs are simple data classes for API input/output (no business logic).
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/reset-password`
+
+### Profile Endpoints
+- `POST /api/studentcontroller/profile/update`
+- `GET /api/studentcontroller/profile`
+- `PUT /api/studentcontroller/profile/avatar`
+- `GET /api/studentcontroller/getstudents`
+- `GET /api/studentcontroller/{studentID}`
+- `POST /api/studentcontroller/save`
+- `PUT /api/studentcontroller/{studentID}/courses`
+- `PUT /api/studentcontroller/{studentID}/study-vibes`
+- `PUT /api/studentcontroller/{studentID}/privacy-settings`
 
 ---
 
