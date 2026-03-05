@@ -150,9 +150,21 @@ DTOs are simple data classes for API input/output (no business logic).
 | `lastName` | `String` | Last name |
 | `program` | `String` | Academic program |
 | `bio` | `String` | Short biography |
-| `profilePic` | `String` | Profile image URL |
-| `courses` | `String[]` | Enrolled courses |
+| `avatar` | `String` | Profile image URL |
+| `courses` | `List<String>` | Enrolled courses |
 | `attendedEventIds` | `List<String>` | Attended events |
+| `year` | `String` | Academic year |
+| `isOnline` | `Boolean` | Online status |
+| `joinedDate` | `String` | Date profile was created |
+| `location` | `String` | Location of user |
+| `twoFAEnabled` | `boolean` | Two-factor authentication |
+| `autoTimeout` | `int` | Time until auto-timeout |
+| `studyVibes` | `List<String>` | Chosen study preferences |
+| `privacySettings` | `Map<String, Boolean>` | Fields chosen to be visible or not |
+| `notifications` | `Map<String, Boolean>` | Notification choices |
+
+
+
 
 ### Chat Model (managed by `ChatDAO`)
 
