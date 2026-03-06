@@ -26,10 +26,10 @@ This iteration also establishes the foundational structure of the application to
 
 [Home]() - Introduction to Study Buddy
 
-[Architecture](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Architecture) - System design and data flow
+[Architecture](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/1.0.-Architecture) - System design and data flow
 
-[Setup & Installation](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Set%E2%80%90up-&-Installation) - Complete deployment guide
+[Setup & Installation](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/1.0.-Set%E2%80%90up-&-Installation) - Complete deployment guide
 
-[Structure](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Structure#-frontend-structure) - Codebase Structure Organization
+[Structure](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/1.0.-Structure) - Codebase Structure Organization
 
-[Testing](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Testing#-testing-overview) - Running and writing tests
+[Testing](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/1.0.-Testing) - Running and writing tests
