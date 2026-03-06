@@ -8,3 +8,13 @@ Link to Website:
 ## Tech Stack
 
 ## Documentation
+
+[Home]() - Introduction to Study Buddy
+
+[Architecture]() - System design and data flow
+
+[Setup & Installation]() - Complete deployment guide
+
+[Structure]() - Codebase Structure Organization
+
+[Testing]() - Running and writing tests
