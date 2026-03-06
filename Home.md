@@ -37,3 +37,4 @@ This iteration also establishes the foundational structure of the application to
 [Testing](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/Testing#-testing-overview) - Running and writing tests
 
 
+# StudyBuddy - Iteration 2 (ITR2)
