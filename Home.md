@@ -39,3 +39,5 @@ This iteration also establishes the foundational structure of the application to
 ##
 
 # StudyBuddy - Iteration 2 (ITR2)
+
+## Overview and Changes 
