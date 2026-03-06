@@ -45,10 +45,10 @@ The team also shifted its workflow this iteration, replacing long weekly meeting
 
 [Home](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki) - Introduction to Study Buddy
 
-[Architecture]() - System design and data flow
+[Architecture](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/2.0.-Architecture) - System design and data flow
 
-[Setup & Installation]() - Complete deployment guide
+[Setup & Installation](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/2.0.-Setup-&-Installation) - Complete deployment guide
 
-[Structure]() - Codebase Structure Organization
+[Structure](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/2.0.-Structure) - Codebase Structure Organization
 
-[Testing]() - Running and writing tests
+[Testing](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/2.0.-Testing) - Running and writing tests
