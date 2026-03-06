@@ -3,8 +3,6 @@
 - [StudyBuddy - Iteration 2 (ITR2)](https://github.com/hvpham-yorku/project-group-10_StudyBuddy/wiki/StudyBuddy-%E2%80%90-Iteration-2-(ITR2))
 
 
-# StudyBuddy Wiki
-
 StudyBuddy is a full-stack web application designed to help York University students find and organize study sessions based on shared courses and academic interests. The platform enables users to create and manage profiles, browse and host study events, communicate with fellow students, and track their academic activity in a secure, campus-focused environment.
 
 The system combines a React frontend, Spring Boot backend, and Firestore database to provide real-time data storage, authentication, and collaboration tools that simplify coordinating study sessions on campus.
